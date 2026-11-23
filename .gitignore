@@ -19,3 +19,6 @@ dist/
 /学习文档/
 /agent-service/data/
 /agent-service/notebooks/
+
+# Generated RAG evaluation outputs
+/agent-service/evaluation/results/

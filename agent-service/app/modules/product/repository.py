@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from sqlalchemy import *
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -8,6 +10,12 @@ class ProductRepository:
 
     def __init__(self, session: AsyncSession):
         self.session = session
+
+    async def query_directory(self) -> Sequence[tuple[int, str, str]]:
+        result = await self.session.execute(
+            select(Product.id, Product.name, Product.status).order_by(Product.id.asc())
+        )
+        return result.tuples().all()
 
 
     async def query_by_category(

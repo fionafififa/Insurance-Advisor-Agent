@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .models import Product
@@ -10,6 +12,9 @@ class ProductService:
     def __init__(self, session: AsyncSession):
         self.session = session
         self.repository = ProductRepository(session)
+
+    async def list_product_directory(self) -> Sequence[tuple[int, str, str]]:
+        return await self.repository.query_directory()
 
     async def list_product(
         self,
