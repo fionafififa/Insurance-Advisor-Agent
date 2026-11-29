@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 10,
+    "pdf": "agent-service/data/raw/kb/太平洋小蜜蜂6号综合意外险条款.pdf",
+    "pdf_sha256": "9aa36c14e22c0fa6b82095a7ef327dcc8e1a839196b5a3311d9a6dacbf32f620",
+    "pdf_pages": 7,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-018",
+      "category": "口语改写",
+      "product_id": 10,
+      "product_name": "太平洋小蜜蜂6号综合意外险",
+      "query": "买的是太平洋小蜜蜂6号标准版，我换工作了，要在多少天内用什么形式告诉保险公司？",
+      "expected_action": "answer",
+      "reference_answer": "被保险人变更职业时，投保人或被保险人应于15日内以书面形式通知保险人。",
+      "evidence": [
+        {
+          "id": "RAG-018-E1",
+          "page": 2,
+          "section_path": [
+            "第五条 被保险人职业变更"
+          ],
+          "matches": [
+            [
+              "被保险人变更其职业时，投保人或被保险应于15日内以书面形式通知保险人。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-019",
+      "category": "责任免除",
+      "product_id": 10,
+      "product_name": "太平洋小蜜蜂6号综合意外险",
+      "query": "太平洋小蜜蜂6号标准版主条款对参加高风险运动期间的意外身故和残疾有什么免责约定？",
+      "expected_action": "answer",
+      "reference_answer": "主条款将从事高风险运动或参加任何职业、半职业体育运动期间列为意外身故、残疾的免责情形。",
+      "evidence": [
+        {
+          "id": "RAG-019-E1",
+          "page": 4,
+          "section_path": [
+            "第十条 责任免除"
+          ],
+          "matches": [
+            [
+              "被保险人从事高风险运动、参加任何职业或半职业体育运动期间"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

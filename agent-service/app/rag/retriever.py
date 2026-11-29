@@ -24,6 +24,8 @@ class RetrievalTiming:
     unique_parent_count: int | None = None
     parent_count: int | None = None
     ranked_child_parent_ids: tuple[str | None, ...] = ()
+    version_id: str | None = None
+    release_revision: int | None = None
 
 
 @contextmanager
@@ -75,7 +77,6 @@ class ParentChunkRetriever:
         timing: RetrievalTiming | None = None,
     ):
         with _measure(timing, "total"):
-            # 当前检索按产品过滤，待接入生效版本读取后可在此计时。
             reranker = create_cross_encoder_ranker(query)
             with _measure(timing, "milvus_recall_rerank"):
                 child_chunks = await self._vector_store.asimilarity_search(

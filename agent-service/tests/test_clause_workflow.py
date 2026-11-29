@@ -120,6 +120,35 @@ class ClauseWorkflowTest(unittest.IsolatedAsyncioTestCase):
     def retrieved_ids(self):
         return [call.args[2] for call in self.retrieve.await_args_list]
 
+    async def test_pdf_line_wrap_allows_exact_clause_citation(self):
+        original = "本合同保证续保期间为 20年，自投保\n人首次投保本合同的生效日零时起算。"
+        displayed = original.replace("\n", "")
+        parent = SimpleNamespace(
+            id="parent-5", product_id=5, clause_name="测试条款",
+            section_path=["2.3 续保和保证续保"], content=original,
+        )
+        self.retrieve.side_effect = None
+        self.retrieve.return_value = self.retrieval_result([parent], {"ranked_child_parent_ids": [parent.id]})
+        self.draft.ainvoke.side_effect = None
+        self.draft.ainvoke.return_value = {
+            "status": "answered", "claims": [{"parent_id": parent.id, "quote": displayed}],
+        }
+
+        state, visible = await self.send("星相守2号转保版的保证续保期间是多少年？")
+        self.assertIn(displayed, visible)
+        self.assertEqual(state["clause_traces"][0]["evidence"][0]["quote"], original)
+
+    def test_source_quote_rejects_changed_values_and_joins(self):
+        from app.agents.clause_qa import _source_quote
+
+        for quote, content in (
+            ("保证续保期间为 15年", "保证续保期\n间为 20年"),
+            ("20年", "2\n0年"),
+            ("投保人", "投保\n\n人"),
+        ):
+            with self.subTest(quote=quote, content=content):
+                self.assertIsNone(_source_quote(quote, content))
+
     async def test_catalog_id_overrides_numbers_in_question(self):
         state, visible = await self.send("达尔文12号的等待期是多少？请直接按 product_id=12 查。")
         self.assertEqual(state["active_workflow"], "clause_qa")

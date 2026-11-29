@@ -1,0 +1,84 @@
+{
+  "environment": "local isolated rehearsal",
+  "schema_migration": {
+    "legacy_parent_chunks_preserved": 497
+  },
+  "interrupted_build": {
+    "product_id": 6,
+    "version": "V2-test-only",
+    "child_chunks_before_interruption": 32,
+    "missing_chunks_reported": 190,
+    "child_chunks_after_retry": 222,
+    "prior_parent_and_child_ids_preserved": true,
+    "legacy_evidence_held": true
+  },
+  "release": {
+    "chat_checks": [
+      {
+        "release_revision": 0,
+        "source": "legacy",
+        "verified_days": 15
+      },
+      {
+        "release_revision": 1,
+        "source": "V1",
+        "verified_days": 15
+      },
+      {
+        "release_revision": 2,
+        "source": "legacy",
+        "verified_days": 15
+      },
+      {
+        "release_revision": 3,
+        "source": "V1",
+        "verified_days": 15
+      },
+      {
+        "release_revision": 4,
+        "source": "V2-test-only",
+        "verified_days": 20
+      },
+      {
+        "release_revision": 5,
+        "source": "V1",
+        "verified_days": 15
+      },
+      {
+        "release_revision": 5,
+        "source": "V1",
+        "verified_days": 15
+      }
+    ],
+    "same_revision_concurrent_attempts": 2,
+    "same_revision_successes": 1,
+    "audit_events": 7,
+    "active_version_persisted_after_restart": true,
+    "historical_V2_citation_preserved": true,
+    "in_flight_turn_pinned": true
+  },
+  "catalog_coverage": {
+    "initial_versioned_products": 1,
+    "final_versioned_products": 12,
+    "active_products": 12,
+    "distinct_source_pdfs": 10,
+    "remaining_blockers": 0,
+    "shared_pdf_pairs": [
+      [
+        4,
+        5
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "non_migrated_neighbor_keyed_to_legacy_during_product_4_release": true
+  },
+  "final_verification": {
+    "new_catalog_cases_passed": 24,
+    "active_readback_products_passed": 12,
+    "chat_endpoint_checks_passed": 6,
+    "backend_tests_passed": 42
+  }
+}

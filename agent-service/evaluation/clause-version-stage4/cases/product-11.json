@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 11,
+    "pdf": "agent-service/data/raw/kb/太平洋小蜜蜂6号综合意外险条款.pdf",
+    "pdf_sha256": "9aa36c14e22c0fa6b82095a7ef327dcc8e1a839196b5a3311d9a6dacbf32f620",
+    "pdf_pages": 7,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-020",
+      "category": "相似产品辨析",
+      "product_id": 11,
+      "product_name": "太平洋小蜜蜂6号玫瑰版综合意外险",
+      "query": "我买的是小蜜蜂6号玫瑰版，主条款说意外发生后多久内且由这次事故直接造成的身故才适用该项身故保险责任？",
+      "expected_action": "answer",
+      "reference_answer": "按该产品关联的主条款，自意外伤害发生日起180日内，以该次意外伤害为直接原因身故，适用条款的一般意外身故给付规则。",
+      "evidence": [
+        {
+          "id": "RAG-020-E1",
+          "page": 3,
+          "section_path": [
+            "第九条 保险责任",
+            "（一）身故保险责任"
+          ],
+          "matches": [
+            [
+              "被保险人自意外伤害发生之日起180日内以该次意外伤害为直接原因身故的"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P11-B02",
+      "category": "职业变更告知",
+      "product_id": 11,
+      "product_name": "太平洋小蜜蜂6号玫瑰版综合意外险",
+      "query": "小蜜蜂6号玫瑰版主条款规定换职业后，应在多少日内以什么方式通知保险公司？",
+      "reference_answer": "投保人或被保险人应在15日内以书面形式通知保险人。",
+      "expected_action": "answer",
+      "evidence": [
+        {
+          "id": "P11-B02-E1",
+          "page": 2,
+          "section_path": [
+            "第五条 被保险人职业变更"
+          ],
+          "matches": [
+            [
+              "被保险人变更其职业时，投保人或被保险应于15日内以书面形式通知保险人。"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

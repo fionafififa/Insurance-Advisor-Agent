@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 9,
+    "pdf": "agent-service/data/raw/kb/新华人寿E增福优享版终身寿险互联网条款.pdf",
+    "pdf_sha256": "8c881cb4370f9fd5f41c2988d7ee12ca09eefcf810bdc38b56ae4f7f8f7b5480",
+    "pdf_pages": 7,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-016",
+      "category": "犹豫期",
+      "product_id": 9,
+      "product_name": "新华人寿E增福优享版",
+      "query": "新华E增福优享版签收后几天可以在犹豫期内退保？最多扣多少工本费？",
+      "expected_action": "answer",
+      "reference_answer": "签收合同之日起有15日犹豫期。按条款在此期间解除，扣除不超过10元工本费后退还已付保险费。",
+      "evidence": [
+        {
+          "id": "RAG-016-E1",
+          "page": 4,
+          "section_path": [
+            "第十六条 犹豫期"
+          ],
+          "matches": [
+            [
+              "自您签收本合同之日起，有15日的犹豫期。"
+            ]
+          ]
+        },
+        {
+          "id": "RAG-016-E2",
+          "page": 4,
+          "section_path": [
+            "第十六条 犹豫期"
+          ],
+          "matches": [
+            [
+              "我们将扣除不超过10元的工本费后退还您所支付的全部保险费。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-017",
+      "category": "贷款限制",
+      "product_id": 9,
+      "product_name": "新华人寿E增福优享版",
+      "query": "新华E增福优享版的保单贷款免不了有额度限制吧，按现金价值的多少算，单次最多借多久？",
+      "expected_action": "answer",
+      "reference_answer": "贷款金额不超过申请时合同现金价值80%扣除各项欠款后的余额，每次最长不超过6个月。",
+      "evidence": [
+        {
+          "id": "RAG-017-E1",
+          "page": 4,
+          "section_path": [
+            "第十五条 保单贷款"
+          ],
+          "matches": [
+            [
+              "申请贷款时本合同现金价值的80%扣除各项欠款后的余额，每次贷款期限最长不超过6个月"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ from langgraph.types import Command
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.modules.product.resolution import ProductMatch, resolve_product, select_pending_product
+from app.rag.effective import pin_clause_versions
 
 from .clause_qa import answer_clause
 from .schemas import InsuranceAgentState, Intent
@@ -191,11 +192,18 @@ async def init_insurance_agent(checkpointer):
     )
 
     async def run_clause(state: InsuranceAgentState, config: RunnableConfig):
-        return await clause_qa_node(state, config, model=clause_model)
+        async with pin_clause_versions():
+            return await clause_qa_node(state, config, model=clause_model)
+
+    recommend = await init_insurance_advisor()
+
+    async def run_recommendation(state: InsuranceAgentState, config: RunnableConfig):
+        async with pin_clause_versions():
+            return await recommend(state, config)
 
     # 添加节点
     builder.add_node("route", route_node)
-    builder.add_node("recommendation_plan", await init_insurance_advisor())
+    builder.add_node("recommendation_plan", run_recommendation)
     builder.add_node("clause_qa", run_clause)
     builder.add_node("chitchat", init_chitchat_agent())
     builder.add_node("claim", claim_node)

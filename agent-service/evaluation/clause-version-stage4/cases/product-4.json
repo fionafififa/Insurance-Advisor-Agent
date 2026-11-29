@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 4,
+    "pdf": "agent-service/data/raw/kb/复星联合优选二号长期住院医疗险(星相守2号)条款.pdf",
+    "pdf_sha256": "3946ae5b580dc59e6335a5ba2d4b05e40d806e7cbf4a258ef4f9eeb1bfa35856",
+    "pdf_pages": 55,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-006",
+      "category": "跨章节",
+      "product_id": 4,
+      "product_name": "复星联合星相守2号长期医疗险（个人版）",
+      "query": "星相守2号个人版是一张保单保20年吗？单个保险期间和保证续保期间分别多长？",
+      "expected_action": "answer",
+      "reference_answer": "单个保险期间为一年。保证续保期间为20年，从首次投保合同生效日零时起算。",
+      "evidence": [
+        {
+          "id": "RAG-006-E1",
+          "page": 3,
+          "section_path": [
+            "2.2 保险期间"
+          ],
+          "matches": [
+            [
+              "本合同的保险期间为一年。自本合同生效之日零时起至约定的终止日的二十四时止"
+            ]
+          ]
+        },
+        {
+          "id": "RAG-006-E2",
+          "page": 3,
+          "section_path": [
+            "2.3 续保和保证续保"
+          ],
+          "matches": [
+            [
+              "保证续保期间为20年，自投保人首次投保本合同的生效日零时起算。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-007",
+      "category": "等待期及例外",
+      "product_id": 4,
+      "product_name": "复星联合星相守2号长期医疗险（个人版）",
+      "query": "星相守2号个人版的默认等待期多长？如果在保证续保期内，上一期到期后60天内把续保保费交齐，新合同还要等吗？",
+      "expected_action": "answer",
+      "reference_answer": "除另有约定外，生效日起90天内为等待期，含第90天。保证续保期间内，保险期间届满后60日内按约足额缴费并完成续保的新续保合同无等待期。",
+      "evidence": [
+        {
+          "id": "RAG-007-E1",
+          "page": 4,
+          "section_path": [
+            "2.5 等待期"
+          ],
+          "matches": [
+            [
+              "本合同生效日起90天内（含第90天）为等待期。"
+            ]
+          ]
+        },
+        {
+          "id": "RAG-007-E2",
+          "page": 4,
+          "section_path": [
+            "2.5 等待期"
+          ],
+          "matches": [
+            [
+              "保证续保期间内每个保险期间届满后60日内，按本合同约定足额缴纳应缴的保险费，完成续保的，则新续保合同无等待期。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-008",
+      "category": "停售条件",
+      "product_id": 4,
+      "product_name": "复星联合星相守2号长期医疗险（个人版）",
+      "query": "星相守2号个人版若在已有保证续保期间内停售，保证续保权会因此失去吗？",
+      "expected_action": "answer",
+      "reference_answer": "按条款，保证续保期间内产品停售本身不影响投保人的保证续保权，仍适用条款所列的终止情形。",
+      "evidence": [
+        {
+          "id": "RAG-008-E1",
+          "page": 3,
+          "section_path": [
+            "2.3 续保和保证续保"
+          ],
+          "matches": [
+            [
+              "本产品的停售也不影响投保人的保证续保权。"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

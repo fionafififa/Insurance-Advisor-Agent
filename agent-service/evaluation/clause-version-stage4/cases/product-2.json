@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 2,
+    "pdf": "agent-service/data/raw/kb/复星联合优选K重疾险(达尔文12号)条款.pdf",
+    "pdf_sha256": "f167b36b15c46fd1e6eca8b5bbce851d9c6e5bea09446b1adccfccfc1a055f27",
+    "pdf_pages": 50,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-002",
+      "category": "相似产品辨析",
+      "product_id": 2,
+      "product_name": "达尔文12号重大疾病保险",
+      "query": "达尔文12号重大疾病保险的等待期是多久，发生过复效时从哪天起算？",
+      "expected_action": "answer",
+      "reference_answer": "等待期为180日。以合同生效日与效力中止后最后复效日中较迟者为起点。",
+      "evidence": [
+        {
+          "id": "RAG-002-E1",
+          "page": 3,
+          "section_path": [
+            "2.3.1 等待期"
+          ],
+          "matches": [
+            [
+              "本合同生效日或本合同效力中止后的最后复效日（以较迟者为准）起180日为等待期。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-003",
+      "category": "给付比例和次数",
+      "product_id": 2,
+      "product_name": "达尔文12号重大疾病保险",
+      "query": "达尔文12号轻度疾病保险金按基本保额的百分之多少给付？累计最多几次？",
+      "expected_action": "answer",
+      "reference_answer": "符合条款规定时按基本保险金额的30%给付，每种轻度疾病限一次，累计给付最多四次。",
+      "evidence": [
+        {
+          "id": "RAG-003-E1",
+          "page": 5,
+          "section_path": [
+            "2.3.2.3 轻度疾病保险金"
+          ],
+          "matches": [
+            [
+              "本公司按本合同基本保险金额的30%给付轻度疾病保险金。"
+            ]
+          ]
+        },
+        {
+          "id": "RAG-003-E2",
+          "page": 5,
+          "section_path": [
+            "2.3.2.3 轻度疾病保险金"
+          ],
+          "matches": [
+            [
+              "每种轻度疾病限给付一次，给付后该种轻度疾病保险金责任终止。本合同轻度疾病保险金累计给付次数以四次为限"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

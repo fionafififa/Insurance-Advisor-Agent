@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 5,
+    "pdf": "agent-service/data/raw/kb/复星联合优选二号长期住院医疗险(星相守2号)条款.pdf",
+    "pdf_sha256": "3946ae5b580dc59e6335a5ba2d4b05e40d806e7cbf4a258ef4f9eeb1bfa35856",
+    "pdf_pages": 55,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-009",
+      "category": "相似产品辨析",
+      "product_id": 5,
+      "product_name": "复星联合星相守2号长期医疗险（转保版）",
+      "query": "复星联合星相守2号转保版对应主条款保证续保几年？从什么时候开始算？",
+      "expected_action": "answer",
+      "reference_answer": "对应主条款规定的保证续保期间为20年，自首次投保本合同的生效日零时起算。",
+      "evidence": [
+        {
+          "id": "RAG-009-E1",
+          "page": 3,
+          "section_path": [
+            "2.3 续保和保证续保"
+          ],
+          "matches": [
+            [
+              "保证续保期间为20年，自投保人首次投保本合同的生效日零时起算。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P5-B02",
+      "category": "完成续保的等待期例外",
+      "product_id": 5,
+      "product_name": "复星联合星相守2号长期医疗险（转保版）",
+      "query": "星相守2号转保版的主条款中，保证续保期间内到期后60日内足额缴费并完成续保的，新合同还有等待期吗？",
+      "reference_answer": "在保证续保期间内，每个保险期间届满后60日内按约足额缴费并完成续保，新续保合同无等待期。",
+      "expected_action": "answer",
+      "evidence": [
+        {
+          "id": "P5-B02-E1",
+          "page": 4,
+          "section_path": [
+            "2.5 等待期"
+          ],
+          "matches": [
+            [
+              "保证续保期间内每个保险期间届满后60日内，按本合同约定足额缴纳应缴的保险费，完成续保的，则新续保合同无等待期。"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

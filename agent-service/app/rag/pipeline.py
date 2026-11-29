@@ -1,18 +1,15 @@
 from pathlib import Path
-from uuid import uuid4
 
 from langchain.chat_models import init_chat_model
 from langchain_core.documents import Document
 from langchain_milvus import Milvus
-from langchain_text_splitters import (
-    MarkdownHeaderTextSplitter,
-    RecursiveCharacterTextSplitter,
-)
 from mineru import MinerU
 
-from app.core.config import APP_ROOT, settings
+from app.core.config import APP_ROOT, LEGACY_CLAUSE_COLLECTION, settings
 from app.infra.database import AsyncSessionFactory
 from app.modules.product.models import Product
+from app.rag.chunking import split_clause_markdown
+from app.rag.legacy_lock import acquire_legacy_clause_lock
 from app.rag.models import ParentChunk
 from app.rag.repository import ParentChunkRepository
 from app.core.logging import get_logger
@@ -43,36 +40,28 @@ class RAGPipeline:
             max_tokens=10000,
         )
 
-        # 2.初始化文档切分工具
-        self._markdown_splitter = MarkdownHeaderTextSplitter(
-            headers_to_split_on=[
-                ("#", "h1"),
-                ("##", "h2"),
-                ("###", "h3"),
-                ("####", "h4"),
-            ],
-            strip_headers=True,
-        )
-        self._child_splitter = RecursiveCharacterTextSplitter(
-            chunk_size=500,
-            chunk_overlap=50,
-            separators=["\n\n", "\n", "。", "；", ";", "，", ","],
-            keep_separator="end",
-        )
         logger.info("RAG Pipeline 初始化完成✅️")
 
     async def ingest(self, product: Product) -> None:
+        if self._vector_store.collection_name != LEGACY_CLAUSE_COLLECTION:
+            raise ValueError("Legacy ingestion requires the legacy clause collection.")
+
+        async with AsyncSessionFactory() as session:
+            await ParentChunkRepository(session).ensure_legacy_write_schema()
+
         # 1.解析并优化保险条款
         markdown = self._parse_and_optimize(product.clause_name)
 
         # 2.切分父块和子块
         parent_chunks, child_chunks = self._chunk(markdown, product)
 
-        # 3.子块存入Milvus
-        self._save_child_chunks(product.id, child_chunks)
-
-        # 4.父块存入PostgreSQL
-        await self._save_parent_chunks(product.id, parent_chunks)
+        # A legacy restore can check both stores only when this write is complete.
+        async with AsyncSessionFactory.begin() as session:
+            await acquire_legacy_clause_lock(session, product.id)
+            self._save_child_chunks(product.id, child_chunks)
+            repository = ParentChunkRepository(session)
+            await repository.delete_legacy_by_product(product.id)
+            repository.add_all(parent_chunks)
 
     def _parse_and_optimize(self, clause_name: str) -> str:
         # 1.使用MinerU解析PDF
@@ -93,37 +82,7 @@ class RAGPipeline:
         markdown: str,
         product: Product,
     ) -> tuple[list[ParentChunk], list[Document]]:
-        # 1.按照Markdown标题切分父块
-        sections = self._markdown_splitter.split_text(markdown)
-        parent_chunks: list[ParentChunk] = []
-        child_chunks: list[Document] = []
-
-        # 2.遍历父块，继续切分子块
-        for section in sections:
-            section_path = list(section.metadata.values())
-            parent = ParentChunk(
-                id=uuid4(),
-                product_id=product.id,
-                clause_name=product.clause_name,
-                section_path=section_path,
-                content=section.page_content,
-            )
-            parent_chunks.append(parent)
-
-            # 子块通过parent_id关联父块
-            section.metadata = {
-                "product_id": product.id,
-                "parent_id": str(parent.id),
-            }
-            children = self._child_splitter.split_documents([section])
-
-            # 把章节路径拼接到子块正文中，补充语义上下文
-            section_header = "\n".join(section_path) + "\n"
-            for child in children:
-                child.page_content = section_header + child.page_content
-            child_chunks.extend(children)
-
-        return parent_chunks, child_chunks
+        return split_clause_markdown(markdown, product.id, product.clause_name)
 
     def _save_child_chunks(
         self,
@@ -137,19 +96,6 @@ class RAGPipeline:
             self._vector_store.delete(expr=f"product_id == {product_id}")
         # 再新增子块
         self._vector_store.add_documents(child_chunks)
-
-    async def _save_parent_chunks(
-        self,
-        product_id: int,
-        parent_chunks: list[ParentChunk],
-    ) -> None:
-        async with AsyncSessionFactory() as session:
-            async with session.begin():
-                repository = ParentChunkRepository(session)
-                # 删除旧父块
-                await repository.delete_by_product(product_id)
-                # 添加新父块
-                repository.add_all(parent_chunks)
 
     def close(self):
         """关闭mineru连接"""

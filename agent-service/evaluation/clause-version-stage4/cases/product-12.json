@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 12,
+    "pdf": "agent-service/data/raw/kb/人保小学童2号Pro学平险学生幼儿意外伤害条款.pdf",
+    "pdf_sha256": "74ec8cf0ee460c7eff7a06e8320314fa0149e3cd9d5f32b69b65d3139b7a20d2",
+    "pdf_pages": 6,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-021",
+      "category": "保险期间",
+      "product_id": 12,
+      "product_name": "人保小学童2号Pro学平险",
+      "query": "人保小学童2号Pro的学生幼儿意外伤害主条款，一张保单通常保多久，以什么时间为准？",
+      "expected_action": "answer",
+      "reference_answer": "除另有约定外，保险期间为1年，以保险单载明的起讫时间为准。",
+      "evidence": [
+        {
+          "id": "RAG-021-E1",
+          "page": 2,
+          "section_path": [
+            "2.4 保险期间"
+          ],
+          "matches": [
+            [
+              "除另有约定外，保险期间为1年，以保险单载明的起讫时间为准。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-022",
+      "category": "跨章节",
+      "product_id": 12,
+      "product_name": "人保小学童2号Pro学平险",
+      "query": "小学童2号Pro学生幼儿意外伤害主条款，把驾驶卡丁车列在高风险运动里吗？这种高风险运动造成的身故、伤残属于免责吗？",
+      "expected_action": "answer",
+      "reference_answer": "驾驶卡丁车在高风险运动释义的列举范围内。被保险人因从事高风险运动导致意外身故或意外伤残时，主条款规定不承担给付责任。",
+      "evidence": [
+        {
+          "id": "RAG-022-E1",
+          "page": 2,
+          "section_path": [
+            "2.2 责任免除"
+          ],
+          "matches": [
+            [
+              "被保险人从事高风险运动（见释义）"
+            ]
+          ]
+        },
+        {
+          "id": "RAG-022-E2",
+          "page": 5,
+          "section_path": [
+            "9.5 高风险运动"
+          ],
+          "matches": [
+            [
+              "武术比赛、摔跤比赛、特技表演、赛马、赛车、驾驶卡丁车、蹦极"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-023",
+      "category": "受益人",
+      "product_id": 12,
+      "product_name": "人保小学童2号Pro学平险",
+      "query": "小学童2号Pro学生幼儿意外伤害主条款里，指定了几个意外身故受益人但没写比例，按什么份额拿？",
+      "expected_action": "answer",
+      "reference_answer": "未指定受益份额的，各意外身故保险金受益人按照相等份额享有受益权。",
+      "evidence": [
+        {
+          "id": "RAG-023-E1",
+          "page": 1,
+          "section_path": [
+            "1.4 受益人"
+          ],
+          "matches": [
+            [
+              "未确定受益份额的，各意外身故保险金受益人按照相等份额享有受益权。"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

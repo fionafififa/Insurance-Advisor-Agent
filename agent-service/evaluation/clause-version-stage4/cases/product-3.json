@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 3,
+    "pdf": "agent-service/data/raw/kb/复星联合医联有盟重疾险条款.pdf",
+    "pdf_sha256": "945232b2d0c50a13c2101bf405c1b1e1c73f024985125103b0194c2801f5631d",
+    "pdf_pages": 51,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-004",
+      "category": "等待期及例外",
+      "product_id": 3,
+      "product_name": "复星联合医联有盟重疾险",
+      "query": "医联有盟重疾险通常要等多久？意外造成的约定保险事故也受这个期限约束吗？",
+      "expected_action": "answer",
+      "reference_answer": "合同生效日与效力中止后最后复效日中较迟者起90日为等待期。保险期间内因意外导致的合同约定保险事故无等待期。",
+      "evidence": [
+        {
+          "id": "RAG-004-E1",
+          "page": 3,
+          "section_path": [
+            "2.3.1 等待期"
+          ],
+          "matches": [
+            [
+              "本合同生效日或本合同效力中止后的最后复效日（以较迟者为准）起90日为等待期。"
+            ]
+          ]
+        },
+        {
+          "id": "RAG-004-E2",
+          "page": 3,
+          "section_path": [
+            "2.3.1 等待期"
+          ],
+          "matches": [
+            [
+              "被保险人在保险期间内，因意外的原因导致发生本合同约定的保险事故的，无等待期。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-005",
+      "category": "犹豫期",
+      "product_id": 3,
+      "product_name": "复星联合医联有盟重疾险",
+      "query": "纸质合同和电子保单不是同一天到，医联有盟的犹豫期从哪天算，有几天？",
+      "expected_action": "answer",
+      "reference_answer": "从签收合同或收到电子保单两者中较早的日期起算，犹豫期为15日。",
+      "evidence": [
+        {
+          "id": "RAG-005-E1",
+          "page": 2,
+          "section_path": [
+            "1.4 犹豫期"
+          ],
+          "matches": [
+            [
+              "自投保人签收本合同或收到本合同电子保单之日起（二者较早之日），投保人有15日的犹豫期。"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

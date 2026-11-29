@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 8,
+    "pdf": "agent-service/data/raw/kb/太平洋福有余2025终身寿险分红型条款.pdf",
+    "pdf_sha256": "5b109e5a27f04e5c21e13e28b06a2374e9c59a73638bf459418be62404d83785",
+    "pdf_pages": 13,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-014",
+      "category": "保险期间",
+      "product_id": 8,
+      "product_name": "太保福有余2025",
+      "query": "太保福有余2025说终身，按条款从哪天开始保障，身故或全残时到什么时候结束？",
+      "expected_action": "answer",
+      "reference_answer": "合同自生效之日起，保险期间为被保险人终身，至被保险人身故或全残时止。",
+      "evidence": [
+        {
+          "id": "RAG-014-E1",
+          "page": 4,
+          "section_path": [
+            "2.4 保险期间"
+          ],
+          "matches": [
+            [
+              "本合同的保险期间为被保险人终身，自本合同生效之日起至被保险人身故或全残时止"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-015",
+      "category": "跨章节",
+      "product_id": 8,
+      "product_name": "太保福有余2025",
+      "query": "太保福有余2025的保单分红有确定金额吗？保单贷款最长能借几个月？",
+      "expected_action": "answer",
+      "reference_answer": "保单红利不确定。按合同约定，每次保单贷款期限最长不超过6个月。",
+      "evidence": [
+        {
+          "id": "RAG-015-E1",
+          "page": 5,
+          "section_path": [
+            "3.1 保单红利的确定"
+          ],
+          "matches": [
+            [
+              "保单红利是不确定的。"
+            ]
+          ]
+        },
+        {
+          "id": "RAG-015-E2",
+          "page": 9,
+          "section_path": [
+            "6.2 保单贷款"
+          ],
+          "matches": [
+            [
+              "每次贷款期限最长不超过6个月"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

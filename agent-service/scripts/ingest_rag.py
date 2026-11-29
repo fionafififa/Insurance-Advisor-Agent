@@ -1,11 +1,11 @@
-"""RAG知识库构建脚本：查询所有保险产品，解析条款并写入向量库和数据库"""
+"""重建所有上架产品的旧条款索引。运行前先执行 Alembic 升级。"""
 
 import asyncio
 
 from langchain_milvus import BM25BuiltInFunction, Milvus
 from langchain_ollama import OllamaEmbeddings
 
-from app.core.config import settings
+from app.core.config import LEGACY_CLAUSE_COLLECTION, settings
 from app.core.logging import get_logger
 from app.infra.database import AsyncSessionFactory
 from app.modules.product.service import ProductService
@@ -24,7 +24,7 @@ async def main() -> None:
     # 2.初始化VectorStore，会自动创建Collection
     vector_store = Milvus(
         embedding_function=embeddings,
-        collection_name="insurance_collection",
+        collection_name=LEGACY_CLAUSE_COLLECTION,
         builtin_function=BM25BuiltInFunction(analyzer_params={"type": "chinese"}),
         vector_field=["dense", "sparse"],
         connection_args={"uri": settings.rag.milvus_url},

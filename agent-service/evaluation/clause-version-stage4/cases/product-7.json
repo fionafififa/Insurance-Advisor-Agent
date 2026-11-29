@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "product_id": 7,
+    "pdf": "agent-service/data/raw/kb/中英人寿福满佳C款(悦享版)终身寿险分红型条款.pdf",
+    "pdf_sha256": "ee1e13c953c4ec203fe587b2cc0d2f0d48fc2df5e1393b8cef598a0e2e30a2f2",
+    "pdf_pages": 13,
+    "source_cases": "agent-service/evaluation/gold_cases.json"
+  },
+  "cases": [
+    {
+      "id": "RAG-012",
+      "category": "犹豫期",
+      "product_id": 7,
+      "product_name": "中英人寿福满佳C款（悦享版）",
+      "query": "福满佳C款（悦享版）刚收到合同不想要了，从哪里开始算可反悔的期限？这段时间申请解除，已付的保费怎么退？",
+      "expected_action": "answer",
+      "reference_answer": "自签收合同之日起15日为犹豫期。犹豫期内按约解除合同，退还支付的全部保险费。",
+      "evidence": [
+        {
+          "id": "RAG-012-E1",
+          "page": 4,
+          "section_path": [
+            "1.10 犹豫期"
+          ],
+          "matches": [
+            [
+              "自您签收本合同之日起，有15日的犹豫期。"
+            ]
+          ]
+        },
+        {
+          "id": "RAG-012-E2",
+          "page": 4,
+          "section_path": [
+            "1.10 犹豫期"
+          ],
+          "matches": [
+            [
+              "我们将退还您所支付的全部保险费。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAG-013",
+      "category": "收益声明",
+      "product_id": 7,
+      "product_name": "中英人寿福满佳C款（悦享版）",
+      "query": "福满佳C款悦享版保单红利是合同保证的吗？保险公司根据什么定红利方案？",
+      "expected_action": "answer",
+      "reference_answer": "保单红利不保证。合同有效期内，保险公司每年根据分红保险业务的实际经营状况确定红利分配方案。",
+      "evidence": [
+        {
+          "id": "RAG-013-E1",
+          "page": 6,
+          "section_path": [
+            "3.1 红利的分配"
+          ],
+          "matches": [
+            [
+              "在本合同有效期内，我们每年将根据分红保险业务的实际经营状况，确定红利分配方案。保单红利是不保证的。"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

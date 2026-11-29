@@ -170,7 +170,7 @@ def summarize(traces: list[dict]) -> dict:
 
 async def run(args: argparse.Namespace, cases: list[dict], source: dict) -> dict:
     from app.infra.database import close_database
-    from app.rag import close_rag, retriever
+    from app.rag.legacy import close_rag, retriever
     from app.rag.retriever import RetrievalTiming
 
     traces = []

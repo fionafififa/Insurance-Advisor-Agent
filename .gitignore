@@ -22,3 +22,6 @@ dist/
 
 # Generated RAG evaluation outputs
 /agent-service/evaluation/results/
+/agent-service/evaluation/clause-version-stage*/*.json
+!/agent-service/evaluation/clause-version-stage0/product-6-cases.json
+!/agent-service/evaluation/clause-version-stage2/product-6-v2-test-cases.json
