@@ -19,12 +19,20 @@
 ### 方案设计
 
 ```mermaid
-flowchart LR
-    A[原 PDF 与已审阅的 Markdown] --> B[MinIO 冻结材料并记录 SHA-256]
-    B --> C[PostgreSQL 父块与 Milvus 子块绑定同一版本]
-    C --> D[回读归档、对比块清单、试查关键条款]
-    D --> E[PostgreSQL 事务切换生效指针并写审计]
-    E --> F[本轮问答按产品与版本召回和回源]
+---
+config:
+  htmlLabels: false
+  flowchart:
+    wrappingWidth: 260
+---
+flowchart TD
+    A["准备材料<br/>原 PDF 与已审阅的 Markdown"]
+    B["MinIO 归档材料<br/>记录 SHA-256"]
+    C["构建同一版本的父子块<br/>PostgreSQL 父块 · Milvus 子块"]
+    D["验收候选<br/>回读归档 · 核对块清单 · 试查条款"]
+    E["PostgreSQL 事务发布<br/>切换生效指针并写审计"]
+    F["问答按产品与版本取证<br/>召回子块并回查父块"]
+    A --> B --> C --> D --> E --> F
 ```
 
 1. **准备和发布分开。** `build` 按 `product_id`、`version_id` 归档 PDF 与 Markdown。父子块采用可重算的 ID，同一候选重试时复用已有归档和块 ID。`verify` 独立回读归档核对哈希和父子块清单，用带原文页码和章节的题集检查实际召回，通过后才标记 `ready`。 [候选构建](agent-service/app/rag/versioned_build.py) · [验收逻辑](agent-service/app/rag/versioned_verify.py)
